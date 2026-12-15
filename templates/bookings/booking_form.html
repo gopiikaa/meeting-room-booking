@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} | MeetSpace{% endblock %}
+{% block content %}<div class="form-card"><h1>{{ title }}</h1><p class="muted">Choose a room and a time slot. Overlapping bookings are not allowed.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Save Booking</button> <a href="{% url 'booking_list' %}">Cancel</a></form></div>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Register | MeetSpace{% endblock %}
+{% block content %}
+<div class="form-card"><h1>Create account</h1><p>Register to book meeting rooms.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Register</button></form>
+<p>Already registered? <a href="{% url 'login' %}">Login</a></p></div>
+{% endblock %}

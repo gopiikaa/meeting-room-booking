@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}MeetSpace | Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">SMART WORKSPACE MANAGEMENT</p>
+        <h1>Book the right space<br>for every great idea.</h1>
+        <p>Find meeting rooms, check facilities and manage your reservations in one place.</p>
+        {% if user.is_authenticated %}
+            <a class="btn" href="{% url 'dashboard' %}">Go to Dashboard</a>
+        {% else %}
+            <a class="btn" href="{% url 'register' %}">Get Started</a>
+            <a class="btn btn-light" href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </div>
+    <div class="hero-card"><span>MEETSPACE</span><div class="hero-icon">▦</div><h3>Make every meeting count.</h3><p>Simple room reservations for productive teams.</p></div>
+</section>
+<div class="section-head"><div><p class="eyebrow">OUR SPACES</p><h2>Available meeting rooms</h2></div><a href="{% url 'room_list' %}">View all rooms →</a></div>
+<div class="cards">
+{% for room in rooms %}
+    <article class="card"><div class="room-symbol">▤</div><h3>{{ room.room_name }}</h3><p>{{ room.location }}</p><p>Capacity: {{ room.capacity }} people</p><p>{{ room.facilities|default:"Facilities not specified" }}</p></article>
+{% empty %}<p>No rooms have been added yet.</p>{% endfor %}
+</div>
+{% endblock %}

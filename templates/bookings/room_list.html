@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Meeting Rooms | MeetSpace{% endblock %}
+{% block content %}
+<div class="section-head"><div><p class="eyebrow">WORKSPACES</p><h1>Meeting Rooms</h1></div>{% if user.is_staff %}<a class="btn" href="{% url 'room_create' %}">+ Add Room</a>{% endif %}</div>
+<form class="search" method="get"><input name="q" value="{{ query }}" placeholder="Search by room, location or facility"><button class="btn">Search</button></form>
+<div class="cards">{% for room in rooms %}<article class="card"><div class="room-symbol">▤</div><h3>{{ room.room_name }}</h3><p>{{ room.location }}</p><p>Capacity: {{ room.capacity }}</p><p>{{ room.facilities|default:"No facilities listed" }}</p><p>{% if room.is_available %}<span class="available">Active</span>{% else %}<span class="unavailable">Unavailable</span>{% endif %}</p>
+{% if user.is_authenticated and room.is_available %}<a class="btn" href="{% url 'booking_create' %}">Book a room</a>{% endif %}
+{% if user.is_staff %}<p><a href="{% url 'room_update' room.pk %}">Edit</a> · <a href="{% url 'room_delete' room.pk %}">Delete</a></p>{% endif %}</article>{% empty %}<p>No meeting rooms found.</p>{% endfor %}</div>
+{% endblock %}

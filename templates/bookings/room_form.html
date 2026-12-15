@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} | MeetSpace{% endblock %}
+{% block content %}<div class="form-card"><h1>{{ title }}</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Save</button> <a href="{% url 'room_list' %}">Cancel</a></form></div>{% endblock %}

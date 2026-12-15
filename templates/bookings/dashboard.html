@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | MeetSpace{% endblock %}
+{% block content %}
+<p class="eyebrow">OVERVIEW</p><h1>Welcome, {{ user.username }}!</h1><p class="muted">{% if user.is_staff %}Administrator dashboard{% else %}Your meeting workspace{% endif %}</p>
+<div class="stats"><div class="stat"><span>Available Rooms</span><strong>{{ room_count }}</strong></div><div class="stat"><span>{% if user.is_staff %}Total Bookings{% else %}Your Bookings{% endif %}</span><strong>{{ booking_count }}</strong></div></div>
+<div class="section-head"><h2>Recent bookings</h2><a class="btn" href="{% url 'booking_create' %}">+ Book a Room</a></div>
+<form class="search" method="get"><input name="q" value="{{ query }}" placeholder="Search meeting or room"><button class="btn" type="submit">Search</button></form>
+<div class="table-wrap"><table><tr><th>Meeting</th><th>Room</th>{% if user.is_staff %}<th>User</th>{% endif %}<th>Date</th><th>Time</th><th>Actions</th></tr>
+{% for b in bookings %}<tr><td>{{ b.meeting_title }}</td><td>{{ b.room.room_name }}</td>{% if user.is_staff %}<td>{{ b.user.username }}</td>{% endif %}<td>{{ b.meeting_date }}</td><td>{{ b.start_time }}–{{ b.end_time }}</td><td><a href="{% url 'booking_update' b.pk %}">Edit</a> · <a href="{% url 'booking_delete' b.pk %}">Cancel</a></td></tr>{% empty %}<tr><td colspan="6">No bookings found.</td></tr>{% endfor %}</table></div>
+{% endblock %}
