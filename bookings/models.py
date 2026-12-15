@@ -24,6 +24,7 @@ class Booking(models.Model):
     start_time = models.TimeField()
     end_time = models.TimeField()
     purpose = models.TextField(blank=True)
+    attendees = models.PositiveIntegerField(default=1)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
